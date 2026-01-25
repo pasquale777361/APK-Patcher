@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Taskade Clone</string>
+    <string name="enter_task">Enter a task</string>
+    <string name="add">Add</string>
+</resources>
