@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venice AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Venice AI</h1>
+            <button id="settings-btn" title="Settings">⚙️</button>
+        </header>
+
+        <main id="chat-container">
+            <div id="messages">
+                <div class="message system-message">Welcome to Venice AI. Please configure your API key in settings to start chatting.</div>
+            </div>
+        </main>
+
+        <footer>
+            <form id="chat-form">
+                <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+                <button type="submit" id="send-btn">Send</button>
+            </form>
+        </footer>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label for="api-key">Venice API Key:</label>
+                    <input type="password" id="api-key" placeholder="Enter your API key">
+                </div>
+                <div class="setting-item">
+                    <label for="model-select">Model:</label>
+                    <select id="model-select">
+                        <option value="zai-org-glm-5">zai-org-glm-5 (Default)</option>
+                        <option value="kimi-k2-6">kimi-k2-6 (Reasoning)</option>
+                        <option value="claude-opus-4-8">claude-opus-4-8 (Complex)</option>
+                        <option value="venice-uncensored-1-2">venice-uncensored-1-2 (Uncensored)</option>
+                    </select>
+                </div>
+                <button id="save-settings">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>
